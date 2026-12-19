@@ -47,3 +47,5 @@ table#list{width:100%;border-collapse:collapse;font-size:14px}
 footer{margin-top:30px;border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted);font-size:13.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (max-width:720px){nav.links{display:none}#list td.date,#list th:nth-child(3){display:none}}
+.pill.sync i{animation:kedip 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.pill.sync i{animation:none}}

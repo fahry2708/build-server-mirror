@@ -77,8 +77,9 @@ const REPOS = {
   'ubuntu-release':  { name:'Ubuntu Releases (ISO)', every:6, maxAge:7 * 24, src:'releases.ubuntu.com' },
   'almalinux':       { name:'AlmaLinux', every:6, maxAge:24, src:'mirror.sg.gs' },
   'kali':            { name:'Kali Linux', every:6, maxAge:24, src:'mirror.sg.gs' },
+  'proxmox':         { name:'Proxmox', every:6, maxAge:24, src:'download.proxmox.com (debmirror)' },
 };
-const ICON = { debian:['debian','#A81D33'], ubuntu:['ubuntu','#E95420'], almalinux:['almalinux','#0F4266'], kali:['kalilinux','#367BF0'] };
+const ICON = { debian:['debian','#A81D33'], ubuntu:['ubuntu','#E95420'], almalinux:['almalinux','#0F4266'], kali:['kalilinux','#367BF0'], proxmox:['proxmox','#E57000'] };
 const DISTROS = [
   { id:'almalinux', name:'AlmaLinux', ver:'8 · 9 · 10', repos:['almalinux'], icon:'almalinux', path:'/almalinux/',
     links:[['iso','ISO 10','/almalinux/10/isos/x86_64/'],['iso','ISO 9','/almalinux/9/isos/x86_64/']],
@@ -108,6 +109,24 @@ deb ${b}/debian-security bookworm-security main contrib non-free non-free-firmwa
   { id:'kali', name:'Kali Linux', ver:'rolling', repos:['kali'], icon:'kali', path:'/kali/', links:[],
     guide: b => [[{id:'Ganti baris di /etc/apt/sources.list:', en:'Replace the line in /etc/apt/sources.list:'},
 `deb ${b}/kali kali-rolling main contrib non-free non-free-firmware`]] },
+  { id:'proxmox', name:'Proxmox', ver:'VE 8 · VE 9 · PBS · PMG · Ceph', repos:['proxmox'], icon:'proxmox', path:'/proxmox/',
+    links:[['iso','ISO','/proxmox/iso/'],['dir','Template LXC','/proxmox/images/system/']],
+    guide: b => [[{id:'Proxmox VE 9 (trixie), repo no-subscription. Simpan sebagai /etc/apt/sources.list.d/proxmox.sources (matikan repo enterprise):', en:'Proxmox VE 9 (trixie), no-subscription repo. Save as /etc/apt/sources.list.d/proxmox.sources (disable the enterprise repo):'},
+`Types: deb
+URIs: ${b}/proxmox/debian/pve
+Suites: trixie
+Components: pve-no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg`],
+      [{id:'Ceph Squid untuk PVE 9, /etc/apt/sources.list.d/ceph.sources:', en:'Ceph Squid for PVE 9, /etc/apt/sources.list.d/ceph.sources:'},
+`Types: deb
+URIs: ${b}/proxmox/debian/ceph-squid
+Suites: trixie
+Components: no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg`],
+      [{id:'Proxmox VE 8 (bookworm), /etc/apt/sources.list.d/pve-no-subscription.list:', en:'Proxmox VE 8 (bookworm), /etc/apt/sources.list.d/pve-no-subscription.list:'},
+`deb ${b}/proxmox/debian/pve bookworm pve-no-subscription`],
+      [{id:'PBS dan PMG: sama, ganti pve dengan pbs atau pmg (komponen pbs-no-subscription / pmg-no-subscription). Template LXC: ganti alamat di /usr/share/perl5/PVE/APLInfo.pm ke', en:'PBS and PMG: the same, replace pve with pbs or pmg (component pbs-no-subscription / pmg-no-subscription). LXC templates: point /usr/share/perl5/PVE/APLInfo.pm at'},
+`${b}/proxmox/images`]] },
   { id:'ubuntu', name:'Ubuntu', ver:'22.04 · 24.04 · 26.04 LTS', repos:['ubuntu','ubuntu-release'], icon:'ubuntu', path:'/ubuntu/',
     links:[['iso','ISO 26.04','/ubuntu-release/26.04/'],['iso','ISO 24.04','/ubuntu-release/24.04/']],
     guide: b => [[{id:'Ubuntu 24.04 ke atas, format deb822. Simpan sebagai /etc/apt/sources.list.d/ubuntu.sources:', en:'Ubuntu 24.04 and later, deb822 format. Save as /etc/apt/sources.list.d/ubuntu.sources:'},

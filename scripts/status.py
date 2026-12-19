@@ -35,6 +35,7 @@ CACHE = '/var/cache/mirror-status'
 SIZES = CACHE + '/sizes.json'
 DAILY = CACHE + '/daily.json'
 RUNS = '/var/lib/mirror-status/runs.jsonl'
+SYNC_DIR = '/var/lib/mirror-status/syncing'
 NGINX = '/var/log/nginx/mirror_access.log'
 FTPSYNC = {'debian': '/var/log/ftpsync/ftpsync.log', 'debian-security': '/var/log/ftpsync/ftpsync-security.log'}
 KEEP_RUNS = 24
@@ -47,6 +48,7 @@ REPOS = {
     'ubuntu-release':  ('ubuntu-release', None),
     'almalinux':       ('almalinux/TIME', ('epoch', 'almalinux/TIME')),
     'kali':            ('kali/dists/kali-rolling/InRelease', ('inrelease', 'kali/dists/kali-rolling/InRelease')),
+    'proxmox':         ('proxmox/debian/pve/dists/trixie/InRelease', ('inrelease', 'proxmox/debian/pve/dists/trixie/InRelease')),
 }
 SYNCING = {
     'debian': 'debian/Archive-Update-in-Progress-' + HOST,
@@ -85,6 +87,16 @@ def data_time(spec):
     except (OSError, ValueError, IndexError):
         pass
     return None
+
+
+def marker_alive(repo):
+    """Penanda dari mirror-sync.sh: berkas berisi PID yang masih hidup."""
+    try:
+        pid = int(open(os.path.join(SYNC_DIR, repo)).read().split()[0])
+        os.kill(pid, 0)
+        return True
+    except (OSError, ValueError, IndexError):
+        return False
 
 
 def runs_rsync():
@@ -269,7 +281,7 @@ def main():
         repos[repo] = {
             'updated': ok[-1]['e'] if ok else (mtime(marker) or (mtime(dspec[1]) if dspec else None)),
             'data': data_time(dspec),
-            'syncing': bool(s and os.path.exists(os.path.join(WEB, s))),
+            'syncing': bool(s and os.path.exists(os.path.join(WEB, s))) or marker_alive(repo),
             'bytes': sizes.get(repo, {}).get('bytes'),
             'req24h': t24[2].get(repo, [0, 0])[0],
             'sent24h': t24[2].get(repo, [0, 0])[1],

@@ -119,6 +119,12 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 .mods{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .mods .panel{margin:0}
 
+/* kedip saat sedang sync */
+@keyframes kedip{0%,100%{opacity:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--sync) 55%,transparent)}50%{opacity:.35;box-shadow:0 0 0 5px transparent}}
+.dot.sync{animation:kedip 1.2s ease-in-out infinite}
+.st.sync,.state .lbl-sync{animation:kedip-teks 1.2s ease-in-out infinite}
+@keyframes kedip-teks{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.dot.sync,.st.sync,.state .lbl-sync{animation:none}}
 footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}

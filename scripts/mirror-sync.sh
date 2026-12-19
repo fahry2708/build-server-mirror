@@ -13,6 +13,7 @@ WEB_DIR="/var/www/html/mirror"
 
 LOG_DIR="/var/log/mirror-sync"
 RUNS="/var/lib/mirror-status/runs.jsonl"
+SYNC_DIR="/var/lib/mirror-status/syncing"
 DATE=$(date '+%Y-%m-%d %H:%M:%S')
 
 mkdir -p "$LOG_DIR" "$(dirname "$RUNS")"
@@ -24,14 +25,17 @@ flock -n 9 || { echo "=== $DATE dilewati: sinkron sebelumnya masih jalan ===" >>
 echo "=== Mirror sync started at $DATE ===" >> $LOG_DIR/mirror.log
 
 # Opsi umum rsync
-RSYNC_OPTS="-avz --delete --delay-updates --timeout=600 --contimeout=60"
+RSYNC_OPTS="-4 -az --stats --delete --delay-updates --timeout=600 --contimeout=60"
 
 # catat REPO LOG PERINTAH...: jalankan perintah, lalu simpan waktu, hasil dan byte yang diterima
 catat() {
   local repo=$1 log=$2; shift 2
-  local s off rc b
+  local s off rc b mark="$SYNC_DIR/$repo"
   s=$(date +%s); off=$(stat -c %s "$log" 2>/dev/null || echo 0)
+  # penanda "sedang sync" untuk situs (berisi PID, dihapus setelah selesai)
+  mkdir -p "$SYNC_DIR"; echo $$ > "$mark"; nice -n19 /opt/mirror-status/status.py >/dev/null 2>&1 &
   "$@"; rc=$?
+  rm -f "$mark"
   b=$(tail -c +$((off + 1)) "$log" 2>/dev/null | grep -oE '(received|Total bytes received:) [0-9,]+' | tr -dc '0-9\n' | awk '{s+=$1} END{print s+0}')
   printf '{"repo":"%s","start":%s,"end":%s,"rc":%s,"bytes":%s}\n' "$repo" "$s" "$(date +%s)" "$rc" "${b:-0}" >> "$RUNS"
   return $rc
@@ -39,7 +43,7 @@ catat() {
 
 # Ubuntu: sinkron dua tahap sesuai anjuran mirror resmi Ubuntu
 #  1) paket baru dulu tanpa indeks, 2) indeks + hapus paket yang sudah dibuang upstream (--delete-after)
-UB_OPTS="-rtlpH --safe-links --timeout=600 --contimeout=60"
+UB_OPTS="-4 -rtlpH --safe-links --timeout=600 --contimeout=60"
 sync_ubuntu() {  # $1=sumber $2=tujuan $3=log
   rsync $UB_OPTS --stats --exclude "Packages*" --exclude "Sources*" --exclude "Release*" --exclude "InRelease" --exclude "i18n/*" --exclude "dep11/*" --exclude "cnf/*" "$1" "$2" >> "$3" 2>&1 \
   && rsync $UB_OPTS --stats --delete --delete-after --delay-updates "$1" "$2" >> "$3" 2>&1 \
