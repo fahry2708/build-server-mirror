@@ -38,7 +38,7 @@ sync_repos() {
     read -r repo dists comp <<< "$line"
     echo "== $(date '+%F %T') $repo ($dists / $comp)"
     debmirror --method=https --host="$SRC" --root="debian/$repo" --dist="$dists" --section="$comp" \
-      --arch=amd64 --nosource --keyring="$KEYRING" --rsync-extra=none --diff=none --getcontents \
+      --arch=amd64 --nosource --keyring="$KEYRING" --rsync-extra=none --diff=none --getcontents --omit-suite-symlinks \
       --timeout=600 "$DST/debian/$repo" || rc=1
   done
   return $rc
