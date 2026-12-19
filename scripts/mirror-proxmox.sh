@@ -70,7 +70,7 @@ for n in sorted(names):
     os.replace(tmp, p)
     print('ambil', n)
 for n in os.listdir(dst):
-    if n not in names and not n.startswith('.'):
+    if n not in names and not n.startswith('.') and os.path.isfile(os.path.join(dst, n)):
         os.remove(os.path.join(dst, n)); print('hapus', n)
 PY
   done
