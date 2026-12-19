@@ -1,0 +1,8 @@
+# identitas situs & aset merek: khusus tiap server, tidak ikut ke repo
+web/assets/config.js
+web/assets/logo*.svg
+web/favicon.*
+web/apple-touch-icon.png
+web/status.json
+__pycache__/
+.DS_Store

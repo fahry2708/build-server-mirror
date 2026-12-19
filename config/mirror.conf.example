@@ -1,0 +1,3 @@
+# /etc/mirror/mirror.conf: dibaca mirror-sync.sh dan status.py
+MIRROR_HOST="mirror.example.com"     # nama berkas trace; samakan dengan MIRRORNAME di ftpsync
+WEB_DIR="/var/www/html/mirror"       # root web semua repo

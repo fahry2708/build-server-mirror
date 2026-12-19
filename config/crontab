@@ -1,0 +1,7 @@
+# crontab root di server mirror
+0 3 * * * certbot renew --quiet
+0 */6 * * * /usr/local/bin/mirror-sync.sh >> /var/log/mirror-sync/cron.log 2>&1
+30 3,9,15,21 * * * cd /opt/ftpsync && bin/ftpsync sync:all
+15 */2 * * * cd /opt/ftpsync && bin/ftpsync sync:archive:security
+*/10 * * * * nice -n19 /opt/mirror-status/status.py >/dev/null 2>&1
+40 0 * * * nice -n19 ionice -c3 /opt/mirror-status/status.py --nightly >/dev/null 2>&1
