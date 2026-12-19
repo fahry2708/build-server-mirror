@@ -56,7 +56,7 @@ host, rel, dst = sys.argv[1:4]
 url = f'https://{host}/{rel}/'
 req = lambda u, m='GET': urllib.request.Request(u, method=m, headers={'User-Agent': 'mirror-sync'})
 page = urllib.request.urlopen(req(url), timeout=60).read().decode('utf-8', 'replace')
-names = {n for n in re.findall(r'href="([^"/?#]+)"', page) if not n.startswith('.')}
+names = {n for n in re.findall(r'href="(?:\./)?([^"/?#]+)"', page) if not n.startswith('.')}
 if not names:
     sys.exit('daftar kosong, tidak ada yang diubah')
 for n in sorted(names):
