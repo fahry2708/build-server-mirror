@@ -8,6 +8,8 @@ window.MIRROR = {
   operatorUrl: 'https://example.com',
   contact: 'noc@example.com',          // kosongkan bila tidak ingin tampil
   country: 'Indonesia',
+  // menu tambahan di bagian atas (link keluar), boleh dikosongkan
+  menu: [ { label: 'Looking Glass', url: 'https://lg.example.com' } ],
   logo: '/assets/logo.svg',            // kosongkan untuk logo teks
   logoDark: '/assets/logo-white.svg',
 };

@@ -178,7 +178,7 @@ function frame() {
   const top = $('#top');
   if (top) top.innerHTML = `<div class="wrap">
     <a class="brand" href="/">${C.logo ? `<img class="logo-light" src="${esc(C.logo)}" alt="${esc(C.operator || C.name)}" height="27"><img class="logo-dark" src="${esc(C.logoDark || C.logo)}" alt="${esc(C.operator || C.name)}" height="27"><span class="tag">${esc(C.tag)}</span>` : `<span>${esc(C.name)}</span>`}</a>
-    <nav class="menu" id="menu">${NAV.map(([k, h]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ''}>${t(k)}</a>`).join('')}</nav>
+    <nav class="menu" id="menu">${NAV.map(([k, h]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ''}>${t(k)}</a>`).join('')}${(Array.isArray(C.menu) ? C.menu : []).filter(m => m && m.label && /^https?:\/\//.test(m.url || '')).map(m => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a>`).join('')}</nav>
     <button class="iconbtn burger" type="button" id="burger" aria-label="Menu">${SVG.menu}</button>
     <button class="iconbtn" type="button" id="langbtn" title="${t('lang')}">${LANG === 'id' ? 'EN' : 'ID'}</button>
     <button class="iconbtn" type="button" id="themebtn" title="${t('theme')}">${root.dataset.theme === 'dark' ? SVG.sun : SVG.moon}</button>
