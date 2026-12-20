@@ -145,3 +145,6 @@ footer nav a{color:var(--ink)}
   .search{width:100%}
   .pagehead h1{font-size:25px}
 }
+
+/* hati merah di footer */
+#foot .heart{color:#e0245e;font-style:normal}

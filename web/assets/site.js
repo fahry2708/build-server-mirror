@@ -38,7 +38,7 @@ const T = {
     rsyncList:'Lihat semua modul', rsyncMod:'Modul', rsyncCmd:'Contoh perintah', rsyncPolicy:'Aturan pakai',
     rsyncRules:['Sinkron paling sering 4 kali sehari, di luar menit ke-0 tiap jam.', 'Untuk Debian dan Ubuntu, pakai sinkron dua tahap (ftpsync untuk Debian).'].concat(C.contact ? [`Butuh akses push atau kuota khusus? Hubungi ${C.contact}.`] : []),
     browseTitle:'Jelajahi', browseLead:'Semua folder di mirror ini.', name:'Nama', size:'Ukuran', updated:'Diperbarui',
-    footRun:'Mirror open source dioperasikan oleh', allFolders:'Semua folder', contact:'Kontak',
+    footRun:'Dibuat dengan sepenuh', allFolders:'Semua folder', contact:'Kontak',
     copy:'Salin', copied:'Tersalin', items:n => `${n.toLocaleString('id')} item`, setupLink:'Cara pakai',
     filter:'Saring folder ini', parent:'Folder induk', noFiles:'Tidak ada berkas yang cocok.', theme:'Ganti tema', lang:'Bahasa' },
   en: { home:'Home', browse:'Browse', status:'Sync status', traffic:'Traffic', rsync:'Rsync',
@@ -62,7 +62,7 @@ const T = {
     rsyncList:'List all modules', rsyncMod:'Module', rsyncCmd:'Example command', rsyncPolicy:'Usage policy',
     rsyncRules:['Sync at most 4 times a day, avoiding minute 0 of the hour.', 'For Debian and Ubuntu, use a two-stage sync (ftpsync for Debian).'].concat(C.contact ? [`Need push access or a higher quota? Contact ${C.contact}.`] : []),
     browseTitle:'Browse', browseLead:'Every folder on this mirror.', name:'Name', size:'Size', updated:'Updated',
-    footRun:'Open source mirror operated by', allFolders:'All folders', contact:'Contact',
+    footRun:'Made wholeheartedly with', allFolders:'All folders', contact:'Contact',
     copy:'Copy', copied:'Copied', items:n => `${n.toLocaleString('en')} item${n === 1 ? '' : 's'}`, setupLink:'Setup',
     filter:'Filter this folder', parent:'Parent directory', noFiles:'No files match the filter.', theme:'Change theme', lang:'Language' },
 };
@@ -184,7 +184,7 @@ function frame() {
     <button class="iconbtn" type="button" id="themebtn" title="${t('theme')}">${root.dataset.theme === 'dark' ? SVG.sun : SVG.moon}</button>
   </div>`;
   const foot = $('#foot');
-  if (foot) foot.innerHTML = `<div class="wrap"><span>${C.operator ? `${t('footRun')} ${C.operatorUrl ? `<a href="${esc(C.operatorUrl)}">${esc(C.operator)}</a>` : esc(C.operator)}${C.country ? ' · ' + esc(C.country) : ''}` : esc(C.host)}</span>
+  if (foot) foot.innerHTML = `<div class="wrap"><span>${C.operator ? `${t('footRun')} <span class="heart" role="img" aria-label="hati">❤️</span> ${C.operatorUrl ? `<a href="${esc(C.operatorUrl)}">${esc(C.operator)}</a>` : esc(C.operator)}` : esc(C.host)}</span>
     <nav><a href="/status/">${t('status')}</a><a href="/traffic/">${t('traffic')}</a><a href="/jelajahi/">${t('allFolders')}</a><a href="/rsync/">${t('rsync')}</a>${C.contact ? `<a href="mailto:${esc(C.contact)}">${t('contact')}</a>` : ''}</nav></div>`;
 }
 document.addEventListener('click', e => {
