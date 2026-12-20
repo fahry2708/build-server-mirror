@@ -54,6 +54,22 @@ ftpsync dipasang di `/opt/ftpsync` dari paket Debian `ftpsync`, dengan konfigura
 
 Saat skrip sinkron sedang berjalan, jangan sunting di tempat: tulis berkas baru lalu `mv`, supaya proses yang sedang jalan tidak membaca berkas setengah jadi.
 
+## Batas koneksi rsync per IP
+
+`config/rsync-batas/` membatasi rsync daemon (port 873) dengan nftables. IP yang membuka **lebih dari 5 koneksi sekaligus** langsung diblokir dari port 873 selama **1 jam**, termasuk koneksi yang sudah berjalan. HTTP/FTP/SSH tidak tersentuh, dan tabelnya berdiri sendiri sehingga aturan fail2ban tidak terhapus.
+
+```bash
+install -m 644 config/rsync-batas/rsync-batas.nft /etc/mirror/rsync-batas.nft
+install -m 644 config/rsync-batas/rsync-batas.service /etc/systemd/system/
+install -m 755 config/rsync-batas/rsync-blokir /usr/local/bin/
+systemctl daemon-reload && systemctl enable --now rsync-batas
+
+rsync-blokir              # IP yang diblokir, koneksi aktif per IP, blokir terakhir
+rsync-blokir lepas <IP>   # lepas blokir
+```
+
+IP yang boleh tanpa batas (misalnya mirror hilir): salin `rsync-izin.nft.example` ke `/etc/mirror/rsync-izin.nft`, isi IP-nya, lalu `systemctl reload rsync-batas`. Batas dan lama blokir diubah di `rsync-batas.nft` (`ct count over 5`, `timeout 1h`).
+
 ## Lisensi ikon
 
 Ikon distro dari [Simple Icons](https://simpleicons.org) (CC0).

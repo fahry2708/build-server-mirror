@@ -1,0 +1,3 @@
+# Salin ke /etc/mirror/rsync-izin.nft lalu: systemctl reload rsync-batas
+# IP yang boleh rsync tanpa batas koneksi (misalnya mirror hilir yang terdaftar).
+add element inet rsync_batas izin4 { 192.0.2.10, 198.51.100.0/24 }

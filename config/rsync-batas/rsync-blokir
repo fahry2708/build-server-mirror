@@ -1,0 +1,16 @@
+#!/bin/sh
+# Lihat / lepas IP yang diblokir rsync-batas.
+#   rsync-blokir            daftar IP yang sedang diblokir + koneksi rsync per IP
+#   rsync-blokir lepas IP   lepas blokir satu IP
+case "$1" in
+  lepas) [ -n "$2" ] || { echo "pakai: $0 lepas <IP>"; exit 1; }
+         case "$2" in *:*) s=blokir6;; *) s=blokir4;; esac
+         nft delete element inet rsync_batas $s "{ $2 }" && echo "dilepas: $2" ;;
+  *) echo "== diblokir (sisa waktu)"
+     nft list set inet rsync_batas blokir4 | sed -n '/elements/,/}/p'
+     nft list set inet rsync_batas blokir6 | sed -n '/elements/,/}/p'
+     echo "== koneksi rsync aktif per IP"
+     ss -Htn state established '( sport = :873 )' | awk '{print $4}' | sed -E 's/:[0-9]+$//; s/^\[|\]$//g' | sort | uniq -c | sort -rn | head -20
+     echo "== blokir terakhir"
+     journalctl -k -g 'rsync-batas blokir' -n 10 --no-pager -o short-iso 2>/dev/null | grep -oE '^[^ ]+|SRC=[^ ]+' | paste - - | sed 's/SRC=/ /' ;;
+esac

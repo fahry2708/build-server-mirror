@@ -1,0 +1,15 @@
+[Unit]
+Description=Batas koneksi rsync per IP (nftables)
+After=network-pre.target
+Before=rsync.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/mirror/rsync-batas.nft
+ExecReload=/usr/sbin/nft -f /etc/mirror/rsync-batas.nft
+ExecStop=/usr/sbin/nft delete table inet rsync_batas
+
+[Install]
+WantedBy=multi-user.target
