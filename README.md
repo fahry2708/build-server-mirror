@@ -9,19 +9,23 @@ Semua repo dilayani lewat HTTP, HTTPS, dan rsync. Situsnya punya halaman Beranda
 |---|---|---|
 | `web/` | Halaman situs, template daftar folder, ikon distro | root web, mis. `/var/www/html/mirror/` |
 | `web/assets/config.example.js` | Contoh identitas situs (domain, nama, logo, kontak) | salin jadi `assets/config.js` |
-| `scripts/mirror-sync.sh` | Sinkron Ubuntu (dua tahap), Ubuntu Releases, AlmaLinux, Kali; tiap run dicatat untuk halaman Status | `/usr/local/bin/mirror-sync.sh` |
+| `scripts/mirror-sync.sh` | Sinkron Ubuntu (dua tahap), Ubuntu Releases, AlmaLinux, Kali, Kali ISO; per repo bisa dijalankan sendiri; tiap run dicatat untuk halaman Status | `/usr/local/bin/mirror-sync.sh` |
 | `scripts/status.py` | Membuat `status.json` yang dibaca semua halaman | `/opt/mirror-status/status.py` |
 | `config/mirror.conf.example` | Pengaturan server untuk kedua skrip | `/etc/mirror/mirror.conf` |
 | `config/nginx/` | vhost nginx dan snippet fancyindex | `/etc/nginx/sites-available/`, `/etc/nginx/snippets/` |
 | `config/rsyncd.conf` | Modul rsync publik | `/etc/rsyncd.conf` |
 | `config/ftpsync/` | Konfigurasi ftpsync resmi Debian (archvsync) | `/etc/ftpsync/` |
+| `config/kali/` | Persiapan mirror resmi Kali (push archvsync + ftpsync Kali) | `~archvsync/` |
 | `config/crontab` | Jadwal sinkron dan status | crontab root |
 
 ## Cara kerja
 
 - **Debian dan Debian Security** disinkron dengan [ftpsync](https://salsa.debian.org/mirror-team/archvsync), cara resmi untuk mirror Debian: Debian 4 kali sehari, Security tiap 2 jam.
 - **Ubuntu** disinkron dua tahap sesuai anjuran mirror resmi Ubuntu: paket baru dulu tanpa indeks, lalu indeks dan penghapusan paket yang sudah dibuang upstream (`--delete-after`).
-- **Repo lain** dengan rsync biasa tiap 6 jam, memakai `flock` supaya tidak ada dua run bersamaan.
+- **AlmaLinux** langsung dari sumber resmi `rsync.repo.almalinux.org` tiap 3 jam, dengan perintah rsync anjuran wiki mirror AlmaLinux.
+- **Kali** tiap 6 jam dari mirror Kali lain: sumber di `KALI_SOURCES` dicoba berurutan dan yang dipakai adalah yang tanggal `InRelease`-nya tidak tertinggal lebih dari 12 jam dari Kali resmi, jadi mirror sumber yang macet otomatis dilewati. Paket disinkron dulu, indeks (`dists/`) terakhir. Setelah terdaftar sebagai mirror resmi, arsip Kali di-push oleh Kali sendiri (lihat `config/kali/`). ISO Kali (`kali-images`) sekali sehari.
+- **Ubuntu Releases** dengan rsync biasa tiap 6 jam.
+- Tiap repo punya kunci `flock` sendiri, jadi repo yang lama (mis. Ubuntu) tidak menahan repo lain. `mirror-sync.sh almalinux kali` hanya menyinkron repo yang disebut.
 - **`status.py`** tiap 10 menit: waktu sinkron, riwayat run, umur data dibanding upstream (trace Debian, tanggal InRelease, berkas TIME AlmaLinux), traffic 24 jam dari log nginx, dan ruang disk.
   Dengan `--nightly` juga menghitung ukuran tiap repo dan traffic harian 30 hari.
 

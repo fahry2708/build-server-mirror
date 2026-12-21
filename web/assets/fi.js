@@ -2,7 +2,7 @@
 const C = Object.assign({ host:location.host, name:'Mirror' }, window.MIRROR || {});
 const ID = (localStorage.getItem('lang') || 'id') !== 'en';
 const REPOS = {'debian':['Debian',12],'debian-security':['Debian Security',6],'ubuntu':['Ubuntu',24],
-  'ubuntu-release':['Ubuntu Releases',168],'almalinux':['AlmaLinux',24],'kali':['Kali Linux',24],'proxmox':['Proxmox',24]};
+  'ubuntu-release':['Ubuntu Releases',168],'almalinux':['AlmaLinux',24],'kali':['Kali Linux',24],'kali-images':['Kali Linux Images',168],'proxmox':['Proxmox',24]};
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const parts = location.pathname.split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p) } catch(e) { return p } });

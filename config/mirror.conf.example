@@ -1,3 +1,13 @@
 # /etc/mirror/mirror.conf: dibaca mirror-sync.sh dan status.py
 MIRROR_HOST="mirror.example.com"     # nama berkas trace; samakan dengan MIRRORNAME di ftpsync
 WEB_DIR="/var/www/html/mirror"       # root web semua repo
+
+# --- opsional, dibaca mirror-sync.sh (nilai di bawah = bawaan) ---
+#ALMA_SOURCE="rsync://rsync.repo.almalinux.org/almalinux/"
+# Kali: dicoba berurutan, dipakai yang pertama tidak tertinggal > KALI_MAX_LAG_JAM dari KALI_REF
+#KALI_SOURCES="rsync://mirror.aktkn.sg rsync://ftp.jaist.ac.jp rsync://mirror.twds.com.tw"
+#KALI_REF="https://kali.download/kali"
+#KALI_MAX_LAG_JAM=12
+# setelah Kali mengaktifkan push resmi ke server ini (lihat config/kali/):
+#KALI_PUSH=1
+#KALI_OWNER="archvsync:archvsync"

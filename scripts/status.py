@@ -48,6 +48,7 @@ REPOS = {
     'ubuntu-release':  ('ubuntu-release', None),
     'almalinux':       ('almalinux/TIME', ('epoch', 'almalinux/TIME')),
     'kali':            ('kali/dists/kali-rolling/InRelease', ('inrelease', 'kali/dists/kali-rolling/InRelease')),
+    'kali-images':     ('kali-images', None),
     'proxmox':         ('proxmox/debian/pve/dists/trixie/InRelease', ('inrelease', 'proxmox/debian/pve/dists/trixie/InRelease')),
 }
 SYNCING = {

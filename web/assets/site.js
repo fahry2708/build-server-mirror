@@ -75,11 +75,12 @@ const REPOS = {
   'debian-security': { name:'Debian Security', every:2, maxAge:6, src:'ftp.hk.debian.org (ftpsync)' },
   'ubuntu':          { name:'Ubuntu', every:6, maxAge:24, src:'archive.ubuntu.com' },
   'ubuntu-release':  { name:'Ubuntu Releases (ISO)', every:6, maxAge:7 * 24, src:'releases.ubuntu.com' },
-  'almalinux':       { name:'AlmaLinux', every:6, maxAge:24, src:'mirror.sg.gs' },
-  'kali':            { name:'Kali Linux', every:6, maxAge:24, src:'mirror.sg.gs' },
+  'almalinux':       { name:'AlmaLinux', every:3, maxAge:12, src:'rsync.repo.almalinux.org' },
+  'kali':            { name:'Kali Linux', every:6, maxAge:24, src:'mirror Kali terdekat yang paling segar' },
+  'kali-images':     { name:'Kali Linux Images (ISO)', every:24, maxAge:7 * 24, src:'mirror Kali terdekat' },
   'proxmox':         { name:'Proxmox', every:6, maxAge:24, src:'download.proxmox.com (debmirror)' },
 };
-const ICON = { debian:['debian','#A81D33'], ubuntu:['ubuntu','#E95420'], almalinux:['almalinux','#0F4266'], kali:['kalilinux','#367BF0'], proxmox:['proxmox','#E57000'] };
+const ICON = { debian:['debian','#A81D33'], ubuntu:['ubuntu','#E95420'], almalinux:['almalinux','#0F4266'], kali:['kalilinux','#367BF0'], 'kali-images':['kalilinux','#367BF0'], proxmox:['proxmox','#E57000'] };
 const DISTROS = [
   { id:'almalinux', name:'AlmaLinux', ver:'8 · 9 · 10', repos:['almalinux'], icon:'almalinux', path:'/almalinux/',
     links:[['iso','ISO 10','/almalinux/10/isos/x86_64/'],['iso','ISO 9','/almalinux/9/isos/x86_64/']],
@@ -106,7 +107,7 @@ Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg`],
 `deb ${b}/debian bookworm main contrib non-free non-free-firmware
 deb ${b}/debian bookworm-updates main contrib non-free non-free-firmware
 deb ${b}/debian-security bookworm-security main contrib non-free non-free-firmware`]] },
-  { id:'kali', name:'Kali Linux', ver:'rolling', repos:['kali'], icon:'kali', path:'/kali/', links:[],
+  { id:'kali', name:'Kali Linux', ver:'rolling', repos:['kali','kali-images'], icon:'kali', path:'/kali/', links:[['iso','ISO','/kali-images/']],
     guide: b => [[{id:'Ganti baris di /etc/apt/sources.list:', en:'Replace the line in /etc/apt/sources.list:'},
 `deb ${b}/kali kali-rolling main contrib non-free non-free-firmware`]] },
   { id:'proxmox', name:'Proxmox', ver:'VE 8 · VE 9 · PBS · PMG · Ceph', repos:['proxmox'], icon:'proxmox', path:'/proxmox/',
