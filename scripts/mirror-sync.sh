@@ -65,8 +65,13 @@ dengan_kunci() {  # $1=repo, sisanya perintah
 #  1) paket baru dulu tanpa indeks, 2) indeks + hapus paket yang sudah dibuang upstream (--delete-after)
 UB_OPTS="-4 -rtlpH --safe-links --timeout=600 --contimeout=60"
 sync_ubuntu() {  # $1=sumber $2=tujuan $3=log
-  rsync $UB_OPTS --stats --exclude "Packages*" --exclude "Sources*" --exclude "Release*" --exclude "InRelease" --exclude "i18n/*" --exclude "dep11/*" --exclude "cnf/*" "$1" "$2" >> "$3" 2>&1 \
-  && rsync $UB_OPTS --stats --delete --delete-after --delay-updates "$1" "$2" >> "$3" 2>&1 \
+  # tahap 1: paket dulu. Kode 23/24 di sini biasanya file sementara sumber yang hilang saat sumber
+  # sedang publish; tahap 2 tetap jalan agar indeks tidak tertinggal (tahap 2 sendiri harus 0)
+  local rc=0
+  rsync $UB_OPTS --stats --exclude "Packages*" --exclude "Sources*" --exclude "Release*" --exclude "InRelease" --exclude "i18n/*" --exclude "dep11/*" --exclude "cnf/*" "$1" "$2" >> "$3" 2>&1 || rc=$?
+  case $rc in 0|23|24) ;; *) return $rc ;; esac
+  [ $rc = 0 ] || echo "tahap 1 kode $rc (file sumber berubah saat disalin), lanjut tahap 2" >> "$3"
+  rsync $UB_OPTS --stats --delete --delete-after --delay-updates "$1" "$2" >> "$3" 2>&1 \
   && mkdir -p "$2/project/trace" && date -u > "$2/project/trace/$MIRROR_HOST"
 }
 
